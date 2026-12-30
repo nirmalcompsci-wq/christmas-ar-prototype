@@ -1,6 +1,12 @@
 # Christmas AR — Hidden Gem Laboratory (Prototype 2)
 
-A small Node.js + Express static host with a Three.js / WebXR AR surface-placement demo.
+A minimal Node.js + Express app with a browser-based WebXR surface-placement demo. It creates a purple 3D crystal, detects real-world surfaces through WebXR hit testing, and places the crystal where the player taps.
+
+## Requirements 
+- Node.js 18+
+- An ARCore-supported Android phone
+- A compatible version of Google Chrome with WebXR immersive AR enabled
+- HTTPS when testing on a phone (localhost is allowed for local development)
 
 ## Run locally
 
