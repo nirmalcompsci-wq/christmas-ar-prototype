@@ -4,40 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101522">
-  <title>Christmas AR Lab — Gem Placement</title>
+  <title>Christmas AR Lab — Occlusion Prototype</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
       <div class="brand-mark">✦</div>
-      <div><p class="eyebrow">BHEL CHRISTMAS QUEST · PROTOTYPE</p><h1>AR Gem Laboratory</h1></div>
+      <div><p class="eyebrow">BHEL CHRISTMAS QUEST · AR PROTOTYPE 2</p><h1>Hidden Gem Laboratory</h1></div>
       <span class="status" id="statusPill">Checking device…</span>
     </header>
-
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow gold">SURFACE PLACEMENT TEST</p>
-        <h2>Place a magical gem<br>in the real world.</h2>
-        <p class="intro">Start the AR camera, move your phone slowly to scan the ground, then tap a detected surface to place the floating crystal.</p>
+        <p class="eyebrow gold">DEPTH & OCCLUSION EXPERIMENT</p>
+        <h2>Hide a gem<br>behind the real world.</h2>
+        <p class="intro">Place a 3D crystal on a detected surface, then test whether real-world depth sensing can hide it behind a tree, desk or other obstacle as you move.</p>
         <button id="startButton" class="primary">✦ Start AR experience</button>
         <p class="small-note" id="supportNote">Best tested on an ARCore-supported Android phone using Chrome over HTTPS.</p>
       </div>
       <div class="gem-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="crystal">◆</div><div class="spark s1">✧</div><div class="spark s2">✦</div><div class="spark s3">✧</div></div>
     </section>
-
     <section class="instructions">
-      <div class="step"><span>01</span><div><b>Scan the surface</b><p>Move your phone gently until the reticle appears on the ground.</p></div></div>
-      <div class="step"><span>02</span><div><b>Tap to place</b><p>Tap the screen to place the 3D gem at the reticle.</p></div></div>
-      <div class="step"><span>03</span><div><b>Walk around</b><p>Move carefully and view the gem from different angles.</p></div></div>
+      <div class="step"><span>01</span><div><b>Scan a surface</b><p>Move slowly until the placement reticle appears.</p></div></div>
+      <div class="step"><span>02</span><div><b>Place the gem</b><p>Tap the screen to place the 3D crystal at the reticle.</p></div></div>
+      <div class="step"><span>03</span><div><b>Test occlusion</b><p>Move behind a tree or desk and check whether it blocks the gem.</p></div></div>
+    </section>
+    <section class="notice">
+      <b>Prototype limitation</b>
+      <p>Real-world occlusion is experimental and depends on browser/device depth-sensing support. If depth data is unavailable, the gem will still render but real trees and desks may not hide it. This prototype does not yet save anchors across phones or visits.</p>
     </section>
     <footer>Prototype only · No player data is collected or uploaded.</footer>
   </main>
-
   <div id="arOverlay" class="ar-overlay hidden">
     <div class="ar-top"><span class="live-dot"></span><span id="arMessage">Move your phone to find a surface</span><button id="exitButton" aria-label="Exit AR">✕</button></div>
-    <div id="reticleHint" class="reticle-hint">Aim at the ground</div>
-    <div class="ar-bottom"><span id="placedCount">No gem placed</span><button id="resetButton" class="secondary">Reset gem</button></div>
+    <div class="ar-center"><div id="reticleHint" class="reticle-hint">Aim at the ground</div></div>
+    <div class="ar-bottom"><div><span id="placedCount">No gem placed</span><span id="depthStatus" class="capability">Depth: checking</span></div><button id="resetButton" class="secondary">Reset gem</button></div>
   </div>
   <div id="toast" class="toast hidden" role="status"></div>
   <script type="module" src="/app.js"></script>
