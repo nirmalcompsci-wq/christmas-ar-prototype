@@ -2,7 +2,7 @@
 
 A minimal Node.js + Express app with a browser-based WebXR surface-placement demo. It creates a purple 3D crystal, detects real-world surfaces through WebXR hit testing, and places the crystal where the player taps.
 
-## Requirements
+## Requirements 
 - Node.js 18+
 - An ARCore-supported Android phone
 - A compatible version of Google Chrome with WebXR immersive AR enabled
